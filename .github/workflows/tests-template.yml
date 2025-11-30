@@ -1,0 +1,50 @@
+# ⚠️ ШАБЛОН: Настройте под ваш проект
+# Этот файл автоматически запускает тесты при каждом коммите
+# Удалите этот комментарий и настройте под ваш язык/фреймворк
+
+name: Run Tests
+
+# Запускается при каждом push и pull request
+on:
+  push:
+    branches: [ main, master, develop ]
+  pull_request:
+    branches: [ main, master, develop ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    # Настройте под ваш язык/фреймворк:
+    
+    # Для Python:
+    # - name: Set up Python
+    #   uses: actions/setup-python@v4
+    #   with:
+    #     python-version: '3.11'
+    # - name: Install dependencies
+    #   run: |
+    #     pip install -r requirements.txt
+    # - name: Run tests
+    #   run: pytest
+    
+    # Для Node.js:
+    # - name: Set up Node.js
+    #   uses: actions/setup-node@v3
+    #   with:
+    #     node-version: '18'
+    # - name: Install dependencies
+    #   run: npm install
+    # - name: Run tests
+    #   run: npm test
+    
+    # Для других языков добавьте соответствующие шаги
+    
+    # Удалите этот шаг и раскомментируйте нужный выше:
+    - name: Placeholder - Configure your tests
+      run: echo "Настройте этот файл под ваш проект"
+
+

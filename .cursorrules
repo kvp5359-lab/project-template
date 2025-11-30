@@ -1,0 +1,46 @@
+# Design Tokens — Используй CSS переменные
+
+## Главное правило для AI
+
+При любых стилях (CSS, SCSS, styled-components, inline) ВСЕГДА используй CSS переменные из `design-system/generated/tokens.css`
+
+### Примеры:
+
+**✅ ПРАВИЛЬНО:**
+```css
+.button {
+  color: var(--color-corporate-purple);
+  font: var(--font-desktop-headlines-h4);
+  box-shadow: var(--effect-medium-shadow);
+  background: var(--gradient-corporate-gradient);
+}
+```
+
+**❌ НЕПРАВИЛЬНО:**
+```css
+.button {
+  color: #9d3fe7;              /* хардкод цвета */
+  font-size: 18px;             /* хардкод размера */
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1); /* хардкод тени */
+}
+```
+
+### Если токена нет в системе:
+
+1. Предупреди пользователя: "Токен для [описание] не найден"
+2. Используй ближайший существующий токен временно
+3. Предложи добавить токен в Figma и регенерировать CSS
+
+### Перед генерацией стилей:
+
+1. Проверь `design-system/base-styles.css` — есть готовые классы
+2. Найди нужный токен в `design-system/generated/tokens.css`
+3. Используй переменную
+
+### Исключения (только в этих случаях):
+
+- Прозрачность: `rgba(26, 20, 31, 0.7)` — если нужна alpha-канал
+- Временно с TODO: `color: #ff0000; /* TODO: добавить токен в Figma */`
+- Размеры кратные 4px: `padding: 16px; gap: 24px;`
+
+**Почему важно:** Изменения в Figma автоматически обновят весь проект

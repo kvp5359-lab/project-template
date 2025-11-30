@@ -1,0 +1,21 @@
+{
+  "name": "design-system-template",
+  "version": "1.0.0",
+  "description": "Шаблон проекта с Design Tokens из Figma",
+  "scripts": {
+    "tokens:generate": "node design-system/scripts/generate-css.js",
+    "tokens:watch": "nodemon --watch design-system/tokens/ --exec npm run tokens:generate",
+    "tokens:help": "echo '📖 Доступные команды:\n  npm run tokens:generate - Генерация CSS из токенов\n  npm run tokens:watch - Автоматическая регенерация при изменении файла'"
+  },
+  "keywords": [
+    "design-tokens",
+    "figma",
+    "design-system"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "nodemon": "^3.0.0"
+  }
+}
+

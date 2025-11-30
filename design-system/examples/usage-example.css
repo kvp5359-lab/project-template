@@ -1,0 +1,299 @@
+/* 
+ * Пример использования Design Tokens в проекте
+ * 
+ * Этот файл показывает как правильно использовать токены из Figma
+ */
+
+/* ================================
+   ПОДКЛЮЧЕНИЕ ТОКЕНОВ
+   ================================ */
+
+/* Импортируй сгенерированные CSS переменные в начале проекта */
+@import 'design-system/generated/tokens.css';
+
+/* ================================
+   ПРИМЕРЫ КОМПОНЕНТОВ
+   ================================ */
+
+/* ------ Кнопки ------ */
+
+.button {
+  /* Используй цвета из токенов */
+  background: var(--color-corporate-purple);
+  color: var(--color-grayscale-white);
+  
+  /* Используй типографику */
+  font-family: Poppins;
+  font-size: var(--typography-body-txt-body-s-regular-fontsize);
+  font-weight: var(--typography-body-txt-body-s-regular-fontweight);
+  
+  /* Добавь тень */
+  box-shadow: var(--effect-small-shadow);
+  
+  /* Отступы кратные 4px */
+  padding: 12px 24px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.button:hover {
+  /* При наведении можно использовать градиент */
+  background: var(--gradient-corporate-gradient);
+  box-shadow: var(--effect-medium-shadow);
+}
+
+.button--secondary {
+  background: transparent;
+  color: var(--color-corporate-purple);
+  border: 2px solid var(--color-corporate-purple);
+  box-shadow: none;
+}
+
+.button--disabled {
+  background: var(--color-grayscale-disabled);
+  color: var(--color-grayscale-hint_text);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ------ Карточки ------ */
+
+.card {
+  background: var(--color-grayscale-white);
+  border: 1px solid var(--color-grayscale-border);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: var(--effect-small-shadow);
+  transition: box-shadow 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: var(--effect-medium-shadow);
+}
+
+.card__title {
+  /* Используй готовые стили заголовков */
+  font: var(--font-desktop-headlines-h3);
+  color: var(--color-grayscale-black);
+  margin-bottom: 12px;
+}
+
+.card__text {
+  font-family: Poppins;
+  font-size: var(--typography-body-txt-body-s-fontsize);
+  line-height: var(--typography-body-txt-body-s-lineheight);
+  color: var(--color-grayscale-hint_text);
+}
+
+/* ------ Формы ------ */
+
+.input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--color-grayscale-border);
+  border-radius: 8px;
+  
+  /* Используй внутреннюю тень для inputs */
+  box-shadow: var(--effect-input-shadow);
+  
+  font-family: Poppins;
+  font-size: var(--typography-body-txt-body-s-fontsize);
+  color: var(--color-grayscale-black);
+  background: var(--color-grayscale-white);
+  
+  transition: border-color 0.3s ease;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-corporate-purple);
+}
+
+.input::placeholder {
+  color: var(--color-grayscale-hint_text);
+}
+
+.input--error {
+  border-color: var(--color-informing-error);
+}
+
+.error-message {
+  color: var(--color-informing-error);
+  font-size: var(--typography-body-txt-body-xs-fontsize);
+  margin-top: 4px;
+}
+
+/* ------ Уведомления ------ */
+
+.alert {
+  padding: 16px 20px;
+  border-radius: 8px;
+  font-size: var(--typography-body-txt-body-s-fontsize);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.alert--success {
+  background: var(--color-informing-approval);
+  color: var(--color-grayscale-white);
+}
+
+.alert--error {
+  background: var(--color-informing-error);
+  color: var(--color-grayscale-white);
+}
+
+.alert--warning {
+  background: var(--color-informing-attention);
+  color: var(--color-grayscale-white);
+}
+
+.alert--info {
+  background: var(--color-informing-link);
+  color: var(--color-grayscale-white);
+}
+
+/* ------ Модальные окна ------ */
+
+.modal {
+  background: var(--color-grayscale-white);
+  border-radius: 16px;
+  padding: 32px;
+  max-width: 600px;
+  
+  /* Используй большую тень для модалок */
+  box-shadow: var(--effect-large-shadow-(for-pop-up-windows));
+}
+
+.modal__title {
+  font: var(--font-desktop-headlines-h2);
+  color: var(--color-grayscale-black);
+  margin-bottom: 16px;
+}
+
+.modal__overlay {
+  background: rgba(26, 20, 31, 0.7); /* Используй черный цвет с прозрачностью */
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ------ Ссылки ------ */
+
+.link {
+  color: var(--color-informing-link);
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.link:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+/* ================================
+   АДАПТИВНОСТЬ
+   ================================ */
+
+/* Desktop */
+@media (min-width: 1200px) {
+  .hero__title {
+    font: var(--font-desktop-headlines-h1);
+  }
+  
+  .container {
+    max-width: 1200px;
+    padding: 48px;
+  }
+}
+
+/* Tablet */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .hero__title {
+    font: var(--font-tab-headlines-tab-h1);
+  }
+  
+  .container {
+    padding: 32px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .hero__title {
+    font: var(--font-mob-headlines-mob-h1);
+  }
+  
+  .container {
+    padding: 16px;
+  }
+  
+  .card {
+    padding: 16px;
+  }
+  
+  .button {
+    width: 100%;
+    padding: 16px;
+  }
+}
+
+/* ================================
+   УТИЛИТЫ
+   ================================ */
+
+/* Цвета текста */
+.text-primary { color: var(--color-grayscale-black); }
+.text-secondary { color: var(--color-grayscale-hint_text); }
+.text-error { color: var(--color-informing-error); }
+.text-success { color: var(--color-informing-approval); }
+
+/* Фоны */
+.bg-white { background: var(--color-grayscale-white); }
+.bg-light { background: var(--color-grayscale-bg_light_grey); }
+.bg-purple { background: var(--color-corporate-purple); }
+.bg-gradient { background: var(--gradient-corporate-gradient); }
+
+/* Тени */
+.shadow-sm { box-shadow: var(--effect-small-shadow); }
+.shadow-md { box-shadow: var(--effect-medium-shadow); }
+.shadow-lg { box-shadow: var(--effect-large-shadow-(for-pop-up-windows)); }
+
+/* Разделители */
+.divider {
+  height: 1px;
+  background: var(--color-grayscale-spacer);
+  margin: 24px 0;
+}
+
+.divider--light {
+  background: var(--color-grayscale-spacer_light);
+}
+
+/* ================================
+   ВАЖНО!
+   ================================ */
+
+/*
+ * ✅ ПРАВИЛЬНО:
+ * - Используй CSS переменные вместо хардкода значений
+ * - Следуй системе отступов (кратные 4px)
+ * - Используй готовые стили шрифтов
+ * 
+ * ❌ НЕ ДЕЛАЙ ТАК:
+ * - background: #9d3fe7;  ← Хардкод цвета
+ * - font-size: 17px;      ← Некратное значение
+ * - box-shadow: 0 2px 5px rgba(0,0,0,0.1); ← Кастомная тень
+ * 
+ * Используй токены! Когда дизайн изменится в Figma,
+ * все компоненты обновятся автоматически.
+ */
+
